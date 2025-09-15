@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profile – Sinh viên CNTT</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #0b1022;
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --line: #1f2a44;
+            --accent: #22d3ee;
+            --accent2: #a78bfa;
+            --chip: #10192f;
+        }
+
+        [data-theme="light"] {
+            --bg: #f6f7fb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --line: #e5e7eb;
+            --accent: #0ea5e9;
+            --accent2: #7c3aed;
+            --chip: #eef2ff;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            margin: 0
+        }
+
+        body {
+            font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px
+        }
+
+        /* Header/Nav */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+            background: color-mix(in oklab, var(--bg) 85%, transparent);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--accent), var(--accent2));
+            display: grid;
+            place-items: center;
+            color: #0b1225;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
+        }
+
+        nav a {
+            padding: 8px 12px;
+            border-radius: 10px;
+            background: var(--chip)
+        }
+
+        nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .toggle {
+            border: 1px solid var(--line);
+            background: var(--card);
+            color: var(--text);
+            border-radius: 10px;
+            padding: 8px 10px;
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            margin: 22px 0;
+            padding: 22px;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            background: var(--card);
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 18px;
+        }
+
+        .hero h1 {
+            margin: 0 0 6px 0;
+            font-size: 28px
+        }
+
+        .muted {
+            color: var(--muted)
+        }
+
+        .chips {
+            margin-top: 8px
+        }
+
+        .chip {
+            display: inline-block;
+            background: var(--chip);
+            border: 1px solid var(--line);
+            color: var(--text);
+            padding: 6px 10px;
+            border-radius: 999px;
+            margin: 4px 6px 0 0;
+            font-size: 13px
+        }
+
+        .cta {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 1px solid var(--line);
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #0b1225;
+        }
+
+        .btn.ghost {
+            background: var(--card);
+            color: var(--text)
+        }
+
+        /* Sections */
+        section {
+            margin: 18px 0;
+            padding: 18px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            scroll-margin-top: 90px
+        }
+
+        h2 {
+            margin: 0 0 14px 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, minmax(0, 1fr))
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, minmax(0, 1fr))
+        }
+
+        @media (max-width:900px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr
+            }
+        }
+
+        /* About card */
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        @media (max-width:800px) {
+            .about {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .about .card {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .about .card h3 {
+            margin: 0 0 8px 0
+        }
+
+        /* Skills */
+        .skill {
+            margin: 6px 0
+        }
+
+        .meter {
+            height: 10px;
+            background: #0a0f1f;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            overflow: hidden
+        }
+
+        [data-theme="light"] .meter {
+            background: #eef2ff
+        }
+
+        .bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent2))
+        }
+
+        .skill-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 20px
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--line);
+        }
+
+        .tl-item {
+            position: relative;
+            margin: 12px 0;
+            padding-left: 18px
+        }
+
+        .tl-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border: 2px solid var(--bg);
+            box-shadow: 0 0 0 2px var(--line);
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted)
+        }
+
+        /* Projects */
+        .card {
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .card h3 {
+            margin: 0 0 6px 0
+        }
+
+        .card p {
+            margin: 6px 0 10px 0
+        }
+
+        .tags .chip {
+            margin: 2px 6px 0 0
+        }
+
+        /* List simple */
+        ul {
+            margin: 0;
+            padding-left: 18px
+        }
+
+        /* Contact form */
+        form input,
+        form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 12px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--text);
+            border-radius: 10px;
+        }
+
+        form button {
+            all: unset
+        }
+
+        /* Footer */
+        footer {
+            color: var(--muted);
+            text-align: center;
+            padding: 16px 0
+        }
+
+        /* Back to top */
+        #topBtn {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 10;
+            display: none;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: #0b1225;
+            font-weight: 700;
+            padding: 10px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+            cursor: pointer;
+        }
+
+        /* Print */
+        @media print {
+
+            header,
+            .cta,
+            #topBtn {
+                display: none !important
+            }
+
+            body {
+                background: white;
+                color: black
+            }
+
+            section {
+                break-inside: avoid;
+                border: 1px solid #ddd
+            }
+
+            a {
+                color: black;
+                text-decoration: none
+            }
+        }
+    </style>
+</head>
+
+<body data-theme="dark">
+    <header>
+        <div class="container nav">
+            <div class="brand">
+                <div class="avatar" aria-hidden="true">SV</div>
+                <div>
+                    <strong>Portfolio – Sinh viên CNTT</strong><br />
+                    <span class="muted">CV online • Dự án • Liên hệ</span>
+                </div>
+            </div>
+            <nav>
+                <a href="#gioi-thieu">Giới thiệu</a>
+                <a href="#ky-nang">Kỹ năng</a>
+                <a href="#kinh-nghiem">Kinh nghiệm/Học vấn</a>
+                <a href="#du-an">Dự án</a>
+                <a href="#chung-chi">Chứng chỉ</a>
+                <a href="#so-thich">Sở thích</a>
+                <a href="#lien-he">Liên hệ</a>
+            </nav>
+            <button class="toggle" id="themeToggle" aria-label="Đổi giao diện">🌓</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <div>
+                <h1>Xin chào, mình là <span style="color:var(--accent)">Nguyễn Trí Trung</span></h1>
+                <p class="muted">Sinh viên năm nhất • Công nghệ thông tin • Yêu thích Web & AI</p>
+                <div class="chips">
+                    <span class="chip">HTML/CSS/JS</span>
+                    <span class="chip">Git/GitHub</span>
+                    <span class="chip">Figma</span>
+                    <span class="chip">Python cơ bản</span>
+                </div>
+                <div class="cta">
+                    <a class="btn" href="#lien-he">Liên hệ ngay</a>
+                    <a class="btn ghost" href="#" onclick="window.print()">Tải/ In CV (PDF)</a>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Thông tin nhanh</h3>
+                <ul>
+                    <li><strong>Trường:</strong> Đại học Đại Nam</li>
+                    <li><strong>Email:</strong> <a href="mailto:tn6686968@gmail.com">tn668968@gmail.com</a></li>
+                    <li><strong>Điện thoại:</strong> 0986457055</li>
+                    <li><strong>Địa chỉ:</strong> Sóc Sơn, Hà Nội, Việt Nam</li>
+                    <li><strong>Mục tiêu:</strong> Frontend Developer → Full-stack</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="gioi-thieu">
+            <h2>🎓 Giới thiệu</h2>
+            <div class="about">
+                <div class="card">
+                    <h3>Về mình</h3>
+                    <p>Mình là sinh viên CNTT yêu thích xây dựng giao diện web đẹp, nhanh, đơn giản. Mục tiêu ngắn hạn:
+                        hoàn thành 3 dự án cá nhân & 1 dự án nhóm; dài hạn: thực tập Frontend và học thêm Node.js.</p>
+                </div>
+                <div class="card">
+                    <h3>Thông tin cá nhân</h3>
+                    <ul>
+                        <li><strong>Năm sinh:</strong> 2007</li>
+                        <li><strong>Ngôn ngữ:</strong> Tiếng Việt (C2), Tiếng Anh (B1)</li>
+                        <li><strong>Sở thích:</strong> Lập trình, Âm nhạc, Đọc sách</li>
+                        <li><strong>Định hướng:</strong> Web • UI/UX • AI ứng dụng</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="ky-nang">
+            <h2>🛠️ Kỹ năng</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Kỹ năng kỹ thuật</h3>
+                    <div class="skill">
+                        <div class="skill-row"><span>HTML5/CSS3</span><span>80%</span></div>
+                        <div class="meter" aria-label="HTML CSS">
+                            <div class="bar" style="width:80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-row"><span>JavaScript</span><span>65%</span></div>
+                        <div class="meter">
+                            <div class="bar" style="width:65%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-row"><span>Git/GitHub</span><span>60%</span></div>
+                        <div class="meter">
+                            <div class="bar" style="width:60%"></div>
+                        </div>
+                    </div>
+                    <div class="skill">
+                        <div class="skill-row"><span>Python cơ bản</span><span>50%</span></div>
+                        <div class="meter">
+                            <div class="bar" style="width:50%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Kỹ năng mềm</h3>
+                    <ul>
+                        <li>Giao tiếp & làm việc nhóm</li>
+                        <li>Tư duy giải quyết vấn đề</li>
+                        <li>Quản lý thời gian & ưu tiên</li>
+                        <li>Thuyết trình & viết tài liệu</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section id="kinh-nghiem">
+            <h2>🧭 Kinh nghiệm & Học vấn</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Kinh nghiệm (dự án/CLB)</h3>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <strong>Thành viên CLB Lập trình</strong> — <span class="small">2025–nay</span>
+                            <div class="small">Tổ chức workshop HTML/CSS, hỗ trợ bạn bè build portfolio.</div>
+                        </div>
+                        <div class="tl-item">
+                            <strong>Dự án nhóm: To-do App</strong> — <span class="small">03–05/2025</span>
+                            <div class="small">LocalStorage, lọc/sắp xếp, responsive, code review qua GitHub.</div>
+                        </div>
+                        <div class="tl-item">
+                            <strong>Landing Page CLB</strong> — <span class="small">01/2025</span>
+                            <div class="small">Thiết kế UI, form đăng ký, triển khai GitHub Pages.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Học vấn</h3>
+                    <div class="timeline">
+                        <div class="tl-item">
+                            <strong>Đại học Đại Nam — CNTT</strong> — <span class="small">2025–2029</span>
+                            <div class="small">Cơ sở lập trình, Web cơ bản, CSDL, Mạng máy tính.</div>
+                        </div>
+                        <div class="tl-item">
+                            <strong>Chứng chỉ Online</strong> — <span class="small">2024–2025</span>
+                            <div class="small">HTML/CSS/JS cơ bản, Git & GitHub, Python for Everybody.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="du-an">
+            <h2>📂 Dự án tiêu biểu</h2>
+            <div class="grid grid-3">
+                <article class="card">
+                    <h3>Portfolio v1</h3>
+                    <p>Trang giới thiệu cá nhân, tối ưu SEO on-page, responsive.</p>
+                    <div class="tags">
+                        <span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span>
+                    </div>
+                    <p><a href="#" target="_blank" rel="noopener">Demo</a> · <a href="#" target="_blank"
+                            rel="noopener">GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>To-do App</h3>
+                    <p>Quản lý công việc, lưu LocalStorage, bộ lọc & sắp xếp.</p>
+                    <div class="tags">
+                        <span class="chip">JS</span><span class="chip">LocalStorage</span>
+                    </div>
+                    <p><a href="#" target="_blank">Demo</a> · <a href="#" target="_blank">GitHub</a></p>
+                </article>
+                <article class="card">
+                    <h3>Landing Page CLB</h3>
+                    <p>Giới thiệu hoạt động, form đăng ký sự kiện, triển khai Pages.</p>
+                    <div class="tags">
+                        <span class="chip">Bootstrap</span><span class="chip">UI/UX</span>
+                    </div>
+                    <p><a href="#" target="_blank">Demo</a> · <a href="#" target="_blank">GitHub</a></p>
+                </article>
+            </div>
+        </section>
+
+        <!-- Certificates -->
+        <section id="chung-chi">
+            <h2>🏅 Chứng chỉ</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <strong>HTML/CSS Basics – 2025</strong>
+                    <div class="small">Nền tảng Web, semantic HTML, responsive CSS.</div>
+                </div>
+                <div class="card">
+                    <strong>Git & GitHub – 2025</strong>
+                    <div class="small">Branching, pull request, code review cơ bản.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies & Languages -->
+        <section id="so-thich">
+            <h2>🧩 Sở thích & Ngôn ngữ</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Sở thích</h3>
+                    <div class="chips">
+                        <span class="chip">Lập trình</span><span class="chip">Âm nhạc</span>
+                        <span class="chip">Đọc sách</span><span class="chip">Thể thao</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Ngôn ngữ</h3>
+                    <ul>
+                        <li>Tiếng Việt — C2</li>
+                        <li>Tiếng Anh — B1</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="lien-he">
+            <h2>📬 Liên hệ</h2>
+            <div class="grid grid-2">
+                <div class="card">
+                    <h3>Gửi lời nhắn</h3>
+                    <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Mình đã nhận được nội dung (demo).');">
+                        <label>Họ và tên
+                            <input type="text" name="name" placeholder="Ví dụ: Nguyễn Văn A" required />
+                        </label>
+                        <label>Email
+                            <input type="email" name="email" placeholder="Ví dụ: email@domain.com" required />
+                        </label>
+                        <label>Nội dung
+                            <textarea name="message" rows="4" placeholder="Lời nhắn của bạn..." required></textarea>
+                        </label>
+                        <button class="btn" type="submit">Gửi lời nhắn</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Thông tin liên hệ</h3>
+                    <ul>
+                        <li>Email: <a href="mailto:tn6686968@gmail.com">tn6686968@gmail.com</a></li>
+                        <li>Điện thoại: 0986457055</li>
+
+                        <li>Địa chỉ: Sóc Sơn, Hà Nội, Việt Nam</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © 2025 – Portfolio Sinh viên CNTT. Thiết kế gọn, in đẹp, hỗ trợ Dark/Light.
+    </footer>
+
+    <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Lên đầu</button>
+
+    <script>
+        // Smooth scroll cho nav
+        document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const id = a.getAttribute('href');
+                document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+        // Toggle theme
+        const btn = document.getElementById('themeToggle');
+        btn.addEventListener('click', () => {
+            const r = document.body;
+            const next = r.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+            r.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        });
+        // Khôi phục theme
+        const saved = localStorage.getItem('theme'); if (saved) { document.body.setAttribute('data-theme', saved); }
+        // Back to top hiển thị khi cuộn
+        const topBtn = document.getElementById('topBtn');
+        window.addEventListener('scroll', () => {
+            topBtn.style.display = window.scrollY > 400 ? 'block' : 'none';
+        });
+    </script>
+</body>
+
+</html>
